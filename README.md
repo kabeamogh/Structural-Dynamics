@@ -1,39 +1,60 @@
-# Technische Schwingungslehre – Dynamic Simulation Framework
-This repository contains the interactive simulation and physics-based animation engine developed for the Master-level course Technische Schwingungslehre (Mechanical Engineering, Biomedical Engineering, and Mechatronics) at the Faculty of Mechanical Engineering and Marine Technology.
+# 📐 Technische Schwingungslehre – Dynamic Simulation Framework
 
-The framework turns abstract differential equations of motion into interactive vector graphics directly inside Jupyter Notebooks.
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
+[![Framework](https://img.shields.io/badge/framework-ipycanvas-orange.svg)](https://ipycanvas.readthedocs.io/)
+[![Semester](https://img.shields.io/badge/Semester-Sommersemester_2025-red.svg)]()
 
-# 🚀 Key Simulations & FeaturesThe repository provides a complete, modular architecture to simulate and visualize single and multi-degree-of-freedom ($n$-DOF) systems. The code structure contains the scripts to laden (load) and render structural dynamic exercises, including:
+**Authors:** János Zierath & Yusheng Su  
+**Institution:** Lehrstuhl für Technische Mechanik/Dynamik, Fakultät für Maschinenbau und Schiffstechnik  
+**Programs:** Master-Studiengänge (Maschinenbau, Biomedizinische Technik, Mechatronik)  
 
-Übung 1: Schwingtisch (1-DOF Harmonic Oscillations)
-Übung 2: Schwingtisch mit Tilger (Tuned Mass Dampers using Multi-DOF Matrix Systems)
-Übung 3: Modale Koordinaten (Modal Decoupling & Eigensolver Verifications)
+This repository hosts an interactive simulation and physics-based animation engine developed for the Master-level course **Technische Schwingungslehre**. 
 
-# 🛠️ How It Works: Under the Hood
+The framework bridges theoretical mechanics and computing by turning abstract differential equations of motion into **real-time, interactive vector graphics** directly inside Jupyter Notebooks.
 
-Instead of relying on heavy, non-transparent commercial black-box software, this project renders structural dynamic components dynamisch using pure canvas manipulation via a low-overhead stack:
+---
 
-Mathematical Core (NumPy / SciPy): Evaluates complex frequencies, matrices, or integrates differential equations step-by-step using continuous time vectors.
+## 🚀 Key Simulations & Features
 
-Vector Pipelines (src.utils.helper): Specialized geometric modules (like ghetto_feder_daempfer_element_top and spring_module) dynamically calculate multi-point zig-zag meshes for springs and floating bounds for mechanical damper cylinders.
+The repository provides a modular architecture to simulate, analyze, and visualize single and multi-degree-of-freedom ($n$-DOF) dynamic systems. The codebase includes scripts to **laden** (load) and render the following structural dynamic exercises:
 
-Asynchronous Rendering Loop (ipycanvas & asyncio): Utilizes an async frame scheduler to update coordinates while leveraging hold_canvas blocks to sperren (lock) frame updates, completely eliminating screen flickering during redrawing tasks.
+* **Übung 1: Schwingtisch 1DOF** (Harmonic Oscillations)
+* **Übung 2: Schwingtisch Tilger** (Tuned Mass Dampers / Multi-DOF Matrix Systems)
+* **Übung 3: Modale Koordinaten** (Modal Decoupling & Eigensolver Verifications)
+* **Übung 4-6: Schwingungen kontinuierliche Systeme** (Continuous Vibration Fields)
+* **Übung 7: Näherungsverfahren** (Approximation Methods)
+* **Übung 8: Stabelement FEM** (Finite Element Formulations)
 
-# 💻 Local Installation & Setup
-Follow these setup routines to clone this environment directly onto your local system.
+---
 
-1. Clone the Repository
-Open a terminal (or Git Bash) and pull the project:
+## 🛠️ How It Works: Under the Hood
 
-# Bash
+Instead of relying on computationally heavy, non-transparent commercial software, this framework evaluates and renders structural dynamic components **dynamisch** (dynamically) from scratch using a highly efficient open-source stack:
 
-git clone https://github.com/YOUR_USERNAME/Maschinendynamik_Repo.git
-cd Maschinendynamik_Repo
+### 1. Mathematical Core (`NumPy` / `SciPy` / `Math`)
+The physical backbone. It avoids symbolic complexity by setting up system matrices, computing eigenvalues, and solving differential equations over continuous time vectors (e.g., `np.linspace`).
 
-2. Configure Your Environment
-Create an isolated python virtual environment (.venv) to ensure package versions are kompatibel (compatible) and avoid path pollution:
+### 2. Vector Pipelines (`src.utils.helper`)
+Specialized geometric rendering modules (such as `ghetto_feder_daempfer_element_top` and `spring_module`). These modules dynamically map physical coordinates to canvas pixels, generating multi-point meshes for springs and bounds for damper cylinders.
 
-# Create the environment
+---
+
+## 💻 Local Installation & Setup
+
+Follow these steps to clone the repository, configure an isolated environment, and execute the simulations on your laptop.
+
+### 1. Clone the Repository
+Open your terminal (or Git Bash) and execute:
+```bash
+git clone https://github.com/YOUR_USERNAME/Structural-Dynamics.git
+cd Structural-Dynamics
+```
+
+### 2. Configure Your Virtual Environment
+Create a clean virtual environment (`.venv`) to isolate dependencies, ensuring all libraries remain **kompatibel** (compatible) without polluting your global Python path.
+
+```powershell
+# Create the virtual environment
 python -m venv .venv
 
 # Activate it (Windows PowerShell)
@@ -41,9 +62,15 @@ python -m venv .venv
 
 # Activate it (Mac/Linux Bash)
 source .venv/bin/activate
-3. Install Required Dependencies
-Install the precise computational and rendering suite. The core UI widgets rely strictly on specific package releases:
+```
 
-# Bash
+### 3. Install Required Dependencies
+Install the exact numerical and user-interface stack required by the execution rendering loops:
+```bash
 pip install numpy scipy matplotlib ipywidgets==8.1.8 ipycanvas==0.12.0 ipympl==0.9.5
+```
 
+### 4. Setting the System Path in Jupyter
+When opening the notebooks, ensure your active notebook kernel points directly to your newly created `.venv`. 
+
+---
